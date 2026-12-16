@@ -1,8 +1,3 @@
-/**
- * PORTFOLIO INTERACTIVE CORE JAVASCRIPT
- * Particles Canvas, Dynamic Typing, Project Filters, Modals, Sound Effects, and Audio
- */
-
 document.addEventListener('DOMContentLoaded', () => {
   initParticles();
   initTypingEffect();
@@ -21,9 +16,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initCertificateControls();
 });
 
-/* ===================================================================
-   1. PARTICLES CONSTELLATION CANVAS
-   =================================================================== */
 function initParticles() {
   const canvas = document.getElementById('particles-canvas');
   if (!canvas) return;
@@ -73,7 +65,6 @@ function initParticles() {
       if (this.x < 0 || this.x > width) this.speedX *= -1;
       if (this.y < 0 || this.y > height) this.speedY *= -1;
 
-      // Mouse interaction
       if (mouse.x && mouse.y) {
         const dx = mouse.x - this.x;
         const dy = mouse.y - this.y;
@@ -131,9 +122,6 @@ function initParticles() {
   animate();
 }
 
-/* ===================================================================
-   2. DYNAMIC TYPING EFFECT
-   =================================================================== */
 function initTypingEffect() {
   const typedEl = document.querySelector('.typed-text');
   if (!typedEl) return;
@@ -180,9 +168,6 @@ function initTypingEffect() {
   setTimeout(type, 600);
 }
 
-/* ===================================================================
-   3. NAVBAR SCROLL & ACTIVE LINK SPY
-   =================================================================== */
 function initNavbarScroll() {
   const navbar = document.querySelector('.navbar');
   const navLinks = document.querySelectorAll('.nav-link');
@@ -195,7 +180,6 @@ function initNavbarScroll() {
       navbar.classList.remove('scrolled');
     }
 
-    // Scroll spy
     let current = '';
     const scrollPosition = window.scrollY + 140;
 
@@ -216,9 +200,6 @@ function initNavbarScroll() {
   });
 }
 
-/* ===================================================================
-   4. MOBILE NAVIGATION DRAWER
-   =================================================================== */
 function initMobileNav() {
   const toggleBtn = document.getElementById('menuToggle') || document.querySelector('.menu-toggle');
   const mobileDrawer = document.getElementById('mobileDrawer') || document.querySelector('.mobile-drawer');
@@ -255,7 +236,6 @@ function initMobileNav() {
     });
   });
 
-  // Close when clicking outside
   document.addEventListener('click', (e) => {
     if (mobileDrawer.classList.contains('open')) {
       if (!toggleBtn.contains(e.target) && !mobileDrawer.contains(e.target)) {
@@ -264,14 +244,12 @@ function initMobileNav() {
     }
   });
 
-  // Close on Escape key
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
       closeMenu();
     }
   });
 
-  // Close when resized back to desktop
   window.addEventListener('resize', () => {
     if (window.innerWidth > 1024 && mobileDrawer.classList.contains('open')) {
       closeMenu();
@@ -279,9 +257,6 @@ function initMobileNav() {
   });
 }
 
-/* ===================================================================
-   5. THEME PALETTE CUSTOMIZER (1-CLICK QUICK CYCLE)
-   =================================================================== */
 function initThemeSwitcher() {
   const themeToggle = document.getElementById('themeToggle');
   const themes = ['violet', 'cyan', 'emerald', 'amber'];
@@ -292,7 +267,6 @@ function initThemeSwitcher() {
     amber: 'Sunset Amber 🟠'
   };
 
-  // Load saved theme or default to violet
   let currentTheme = localStorage.getItem('porto_theme') || 'violet';
   document.documentElement.setAttribute('data-theme', currentTheme);
 
@@ -311,9 +285,6 @@ function initThemeSwitcher() {
   }
 }
 
-/* ===================================================================
-   6. SYNTHESIZED WEB AUDIO SYSTEM
-   =================================================================== */
 let audioCtx = null;
 let soundEnabled = false;
 
@@ -340,7 +311,6 @@ function initAudioSystem() {
     }
   });
 
-  // Attach click sound to interactive buttons
   document.querySelectorAll('.btn, .nav-link, .filter-btn, .skill-tab-btn').forEach((el) => {
     el.addEventListener('click', () => {
       playSynthSound('click');
@@ -388,9 +358,6 @@ function playSynthSound(type) {
   }
 }
 
-/* ===================================================================
-   7. SKILL TABS & ANIMATED PROFICIENCY BARS
-   =================================================================== */
 function initSkillTabs() {
   const tabBtns = document.querySelectorAll('.skill-tab-btn');
   const skillCards = document.querySelectorAll('.skill-card');
@@ -406,7 +373,6 @@ function initSkillTabs() {
         const cardCat = card.getAttribute('data-category');
         if (category === 'all' || cardCat === category) {
           card.style.display = 'block';
-          // Re-trigger fill animation
           const bar = card.querySelector('.skill-bar-fill');
           if (bar) {
             const width = bar.getAttribute('data-fill');
@@ -422,7 +388,6 @@ function initSkillTabs() {
     });
   });
 
-  // Animate skill bars on initial load
   setTimeout(() => {
     document.querySelectorAll('.skill-bar-fill').forEach((bar) => {
       const width = bar.getAttribute('data-fill');
@@ -431,9 +396,6 @@ function initSkillTabs() {
   }, 400);
 }
 
-/* ===================================================================
-   8. PROJECT FILTERS
-   =================================================================== */
 function initProjectFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const projectCards = document.querySelectorAll('.project-card');
@@ -464,9 +426,6 @@ function initProjectFilters() {
   });
 }
 
-/* ===================================================================
-   9. STATS COUNTER ANIMATION
-   =================================================================== */
 function initStatsCounter() {
   const statNumbers = document.querySelectorAll('.stat-number');
   if (!statNumbers.length) return;
@@ -480,7 +439,7 @@ function initStatsCounter() {
           started = true;
           statNumbers.forEach((counter) => {
             const target = +counter.getAttribute('data-target');
-            const duration = 1800; // ms
+            const duration = 1800;
             const stepTime = 25;
             const steps = duration / stepTime;
             const increment = target / steps;
@@ -506,12 +465,6 @@ function initStatsCounter() {
   if (statsSection) observer.observe(statsSection);
 }
 
-/* ===================================================================
-   10. MODAL SYSTEM (Projects & Certificates)
-   =================================================================== */
-/* ===================================================================
-   10. MODAL & GALLERY DATA (Real Projects & Certificates)
-   =================================================================== */
 const projectGalleries = {
   pos_coffee: [
     { src: "assets/images/oncoffee.png", caption: "Point of Sale On Coffee Space - Dashboard Kasir & Manajemen Stok" }
@@ -522,17 +475,6 @@ const projectGalleries = {
     { src: "assets/images/dapur/resep.jpg", caption: "Dapur Pintar - Katalog & Pencarian Resep Masakan" },
     { src: "assets/images/dapur/detail.jpg", caption: "Dapur Pintar - Detail Bahan & Langkah Memasak" },
     { src: "assets/images/dapur/regis.jpg", caption: "Dapur Pintar - Form Pendaftaran & Autentikasi Pengguna" }
-  ],
-  goa_lawah: [
-    { src: "assets/images/goalawah.png", caption: "Website Pemesanan Tiket Goa Lawah - Halaman Utama" },
-    { src: "assets/images/goa/daftar.png", caption: "Goa Lawah - Halaman Registrasi Pengguna" },
-    { src: "assets/images/goa/masuk.png", caption: "Goa Lawah - Halaman Login Pengguna" },
-    { src: "assets/images/goa/about.png", caption: "Goa Lawah - Informasi Destinasi & Edukasi Wisata" },
-    { src: "assets/images/goa/maps.png", caption: "Goa Lawah - Peta Lokasi & Panduan Rute" },
-    { src: "assets/images/goa/pembelian.png", caption: "Goa Lawah - Form Pemesanan & Pemilihan Tiket" },
-    { src: "assets/images/goa/konfirm.png", caption: "Goa Lawah - Konfirmasi & Bukti Pembayaran" },
-    { src: "assets/images/goa/detail.png", caption: "Goa Lawah - Detail Rincian Pesanan Tiket" },
-    { src: "assets/images/goa/history.png", caption: "Goa Lawah - Riwayat Transaksi & Status Tiket" }
   ],
   photobooth: [
     { src: "assets/images/photobooth.png", caption: "Web Photobooth - Antarmuka Kamera & Frame Foto Interaktif" }
@@ -569,20 +511,6 @@ const projectData = {
     ],
     apkLink: "https://www.mediafire.com/file/jjhk6xk58b6rfas/dapur_pintar.apk/file",
     galleryKey: "dapur_pintar"
-  },
-  goa_lawah: {
-    title: "Website Pemesanan Tiket Goa Lawah",
-    category: "Full-Stack Web & Research",
-    period: "Jun 2024 - Jul 2024",
-    desc: "Website Pemesanan Tiket Goa Lawah ini dikembangkan sebagai bagian dari penyelesaian tugas penelitian. Proyek ini dibuat menggunakan PHP native dengan basis data MySQL, serta didukung HTML, CSS, dan JavaScript untuk menghadirkan pengalaman pengguna yang interaktif dan responsif dalam reservasi tiket wisata.",
-
-    features: [
-      "Pemesanan tiket online terstruktur dengan pemilihan tanggal & kuota",
-      "Alur konfirmasi pembayaran dan verifikasi bukti transaksi",
-      "Peta lokasi interaktif dan informasi lengkap seputar destinasi",
-      "Riwayat transaksi dan cetak bukti tiket digital untuk pengunjung"
-    ],
-    galleryKey: "goa_lawah"
   },
   photobooth: {
     title: "Web Photobooth Interactive",
@@ -792,7 +720,6 @@ function initModalSystem() {
     }
   });
 
-  // Attach triggers to project detail buttons
   document.querySelectorAll('[data-project-id]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -858,7 +785,6 @@ function initModalSystem() {
     });
   });
 
-  // Attach triggers to certificate modal detail
   document.querySelectorAll('[data-cert-id]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -925,9 +851,6 @@ function initModalSystem() {
   });
 }
 
-/* ===================================================================
-   LIGHTBOX SYSTEM (High-Res Images & Gallery Slides)
-   =================================================================== */
 let lightboxItems = [];
 let lightboxCurrentIdx = 0;
 
@@ -1041,7 +964,6 @@ window.openLightboxFromProject = function (projectKey) {
 };
 
 function initLightboxSystem() {
-  // Attach lightbox to all certificate images and previews
   document.querySelectorAll('.cert-img-wrapper, .cert-preview-trigger').forEach((el) => {
     el.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1055,7 +977,6 @@ function initLightboxSystem() {
     });
   });
 
-  // Attach lightbox to project gallery buttons
   document.querySelectorAll('[data-gallery-key]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1067,9 +988,6 @@ function initLightboxSystem() {
   });
 }
 
-/* ===================================================================
-   CERTIFICATE CONTROLS (Category Filter & Show More Toggle)
-   =================================================================== */
 function initCertificateControls() {
   const filterBtns = document.querySelectorAll('.cert-filter-btn');
   const certCards = document.querySelectorAll('.certs-grid .cert-card');
@@ -1135,9 +1053,6 @@ function initCertificateControls() {
   updateCertVisibility();
 }
 
-/* ===================================================================
-   11. CONTACT FORM HANDLER
-   =================================================================== */
 function initContactForm() {
   const form = document.getElementById('contactForm');
   if (!form) return;
@@ -1156,7 +1071,6 @@ function initContactForm() {
       return;
     }
 
-    // Button loading state
     const originalContent = submitBtn.innerHTML;
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim Pesan...';
@@ -1172,9 +1086,6 @@ function initContactForm() {
   });
 }
 
-/* ===================================================================
-   12. 1-CLICK CLIPBOARD COPY
-   =================================================================== */
 function initClipboard() {
   document.querySelectorAll('[data-copy]').forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -1197,9 +1108,6 @@ function initClipboard() {
   });
 }
 
-/* ===================================================================
-   13. TOAST NOTIFICATION UTILITY
-   =================================================================== */
 function showToast(message) {
   let container = document.querySelector('.toast-container');
   if (!container) {
@@ -1224,9 +1132,6 @@ function showToast(message) {
   }, 3500);
 }
 
-/* ===================================================================
-   14. SMOOTH SCROLL REVEAL (AOS-LIKE BEHAVIOR)
-   =================================================================== */
 function initAOSLikeScroll() {
   const elements = document.querySelectorAll('.project-card, .cert-card, .timeline-card, .stat-card, .skill-card');
 
