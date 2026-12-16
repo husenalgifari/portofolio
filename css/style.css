@@ -1,11 +1,5 @@
-/* ===================================================================
-   PORTFOLIO DESIGN SYSTEM - Husen Algifari
-   Clean, Responsive, Professional
-   =================================================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
 
-/* --- Root Variables & Theme Tokens --- */
 :root {
   --accent-primary: #8b5cf6;
   --accent-primary-rgb: 139, 92, 246;
@@ -36,11 +30,9 @@
   --radius-card: 20px;
   --radius-sm: 12px;
 
-  /* Navbar height for scroll padding */
   --nav-height: 72px;
 }
 
-/* Color Themes */
 [data-theme="cyan"] {
   --accent-primary: #06b6d4;
   --accent-primary-rgb: 6, 182, 212;
@@ -65,7 +57,6 @@
   --glow-primary: 0 0 30px rgba(245, 158, 11, 0.3);
 }
 
-/* Global Reset */
 *,
 *::before,
 *::after {
@@ -97,7 +88,6 @@ body {
   background-attachment: fixed;
 }
 
-/* Particles */
 #particles-canvas {
   position: fixed;
   top: 0;
@@ -109,7 +99,6 @@ body {
   opacity: 0.5;
 }
 
-/* Custom Scrollbar for page */
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
   width: 8px;
@@ -131,7 +120,6 @@ body::-webkit-scrollbar-thumb:hover {
   background: var(--accent-primary);
 }
 
-/* Hide scrollbar for horizontal tabs & filters */
 .skills-tabs,
 .project-filters,
 .cert-filter-bar,
@@ -154,7 +142,6 @@ body::-webkit-scrollbar-thumb:hover {
   color: #fff;
 }
 
-/* Container */
 .container {
   width: 100%;
   max-width: 1180px;
@@ -164,7 +151,6 @@ body::-webkit-scrollbar-thumb:hover {
   z-index: 1;
 }
 
-/* Section Base */
 section {
   padding: 5rem 0;
   position: relative;
@@ -216,9 +202,6 @@ section {
   background-clip: text;
 }
 
-/* ============================================================
-   NAVIGATION BAR — NORMAL STATIC HEADER
-   ============================================================ */
 .site-header {
   position: sticky;
   top: 0;
@@ -242,7 +225,6 @@ section {
   gap: 1rem;
 }
 
-/* Logo */
 .nav-logo {
   display: flex;
   align-items: center;
@@ -281,7 +263,6 @@ section {
   color: var(--accent-secondary);
 }
 
-/* Desktop Nav Links */
 .nav-links {
   display: flex;
   align-items: center;
@@ -306,7 +287,6 @@ section {
   background: rgba(255, 255, 255, 0.06);
 }
 
-/* Nav Actions */
 .nav-actions {
   display: flex;
   align-items: center;
@@ -356,7 +336,6 @@ section {
   box-shadow: 0 0 25px rgba(var(--accent-primary-rgb), 0.5);
 }
 
-/* Hamburger */
 .menu-toggle {
   display: none;
   flex-direction: column;
@@ -394,7 +373,6 @@ section {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* Mobile Drawer */
 .mobile-drawer {
   display: none;
   flex-direction: column;
@@ -475,9 +453,6 @@ section {
   box-shadow: 0 4px 15px rgba(34, 158, 217, 0.4);
 }
 
-/* ============================================================
-   HERO SECTION
-   ============================================================ */
 .hero {
   min-height: calc(100vh - var(--nav-height));
   display: flex;
@@ -617,7 +592,6 @@ section {
   margin-top: 0.25rem;
 }
 
-/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -687,7 +661,6 @@ section {
   transform: translateY(-3px);
 }
 
-/* Hero Visual */
 .hero-visual {
   display: flex;
   justify-content: center;
@@ -817,9 +790,6 @@ section {
   font-size: 1rem;
 }
 
-/* ============================================================
-   ABOUT SECTION — Clean 2-column layout
-   ============================================================ */
 .about-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -905,7 +875,6 @@ section {
   width: 16px;
 }
 
-/* Right Col */
 .about-right-col {
   display: flex;
   flex-direction: column;
@@ -956,7 +925,6 @@ section {
   margin-top: 0.3rem;
 }
 
-/* Values */
 .about-values {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -999,9 +967,6 @@ section {
   line-height: 1.5;
 }
 
-/* ============================================================
-   CAMPUS SECTION
-   ============================================================ */
 .campus-feature-card {
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
@@ -1128,9 +1093,6 @@ section {
   flex-shrink: 0;
 }
 
-/* ============================================================
-   SKILLS SECTION
-   ============================================================ */
 .skills-tabs {
   display: flex;
   justify-content: center;
@@ -1257,9 +1219,6 @@ section {
   border-radius: 6px;
 }
 
-/* ============================================================
-   PROJECTS SECTION
-   ============================================================ */
 .project-filters {
   display: flex;
   justify-content: center;
@@ -1289,13 +1248,16 @@ section {
 }
 
 .projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1.5rem;
   width: 100%;
 }
 
 .project-card {
+  flex: 0 1 calc((100% - 1.5rem) / 2);
+  min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
@@ -1472,9 +1434,6 @@ section {
   color: #fff;
 }
 
-/* ============================================================
-   EXPERIENCE / TIMELINE SECTION
-   ============================================================ */
 .timeline {
   position: relative;
   padding-left: 2.5rem;
@@ -1600,9 +1559,6 @@ section {
   border-radius: 6px;
 }
 
-/* ============================================================
-   CERTIFICATES SECTION
-   ============================================================ */
 .certs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
@@ -1832,7 +1788,6 @@ section {
   color: #fff;
 }
 
-/* Certificate Filters & Toggle */
 .cert-filter-bar {
   display: flex;
   align-items: center;
@@ -1896,7 +1851,6 @@ section {
   box-shadow: var(--glow-primary);
 }
 
-/* Experience Subitems & Institution Header */
 .experience-instansi-header {
   display: flex;
   align-items: flex-start;
@@ -2024,7 +1978,6 @@ section {
   line-height: 1.6;
 }
 
-/* Lightbox Modal for Images & Gallery */
 .lightbox-modal {
   position: fixed;
   inset: 0;
@@ -2171,9 +2124,6 @@ section {
   transform: rotate(90deg);
 }
 
-/* ============================================================
-   CONTACT SECTION
-   ============================================================ */
 .contact-grid {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -2324,7 +2274,6 @@ section {
   transform: translateY(-2px);
 }
 
-/* Form */
 .form-group {
   margin-bottom: 1.2rem;
 }
@@ -2366,9 +2315,6 @@ section {
   margin-top: 0.5rem;
 }
 
-/* ============================================================
-   MODAL
-   ============================================================ */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -2433,9 +2379,6 @@ section {
   border-color: #ef4444;
 }
 
-/* ============================================================
-   FOOTER
-   ============================================================ */
 .footer {
   background: rgba(7, 9, 19, 0.95);
   border-top: 1px solid var(--border-subtle);
@@ -2529,7 +2472,6 @@ section {
   transform: translateY(-2px);
 }
 
-/* Scroll Animation */
 .reveal {
   opacity: 0;
   transform: translateY(25px);
@@ -2541,9 +2483,6 @@ section {
   transform: translateY(0);
 }
 
-/* ============================================================
-   RESPONSIVE — TABLET (max 1024px)
-   ============================================================ */
 @media (max-width: 1024px) {
   :root {
     --nav-height: 68px;
@@ -2596,9 +2535,6 @@ section {
   }
 }
 
-/* ============================================================
-   RESPONSIVE — MOBILE (max 768px)
-   ============================================================ */
 @media (max-width: 768px) {
   :root {
     --nav-height: 62px;
@@ -2616,7 +2552,6 @@ section {
     padding: 0 1.1rem;
   }
 
-  /* Hero */
   .hero {
     padding: 2.5rem 0;
   }
@@ -2662,7 +2597,6 @@ section {
     right: -8px;
   }
 
-  /* Section Headers */
   .section-title {
     font-size: clamp(1.55rem, 5vw, 2rem);
   }
@@ -2671,7 +2605,6 @@ section {
     font-size: 0.9rem;
   }
 
-  /* About */
   .about-story-card {
     padding: 1.5rem;
   }
@@ -2695,7 +2628,6 @@ section {
     font-size: 0.95rem;
   }
 
-  /* Campus */
   .campus-feature-card {
     padding: 1.5rem;
   }
@@ -2721,7 +2653,6 @@ section {
     grid-template-columns: 1fr;
   }
 
-  /* Skills Tabs, Project Filters & Cert Filters - Smooth Touch Scroll without ugly scrollbars */
   .skills-tabs,
   .project-filters,
   .cert-filter-bar {
@@ -2764,11 +2695,13 @@ section {
   }
 
   .projects-grid {
-    grid-template-columns: 1fr;
     gap: 1.25rem;
   }
 
-  /* Experience Subitems & Institution Header - Always side-by-side */
+  .project-card {
+    flex: 0 1 100%;
+  }
+
   .experience-instansi-header {
     display: flex;
     flex-direction: row;
@@ -2794,7 +2727,6 @@ section {
     line-height: 1.35;
   }
 
-  /* Timeline */
   .timeline {
     padding-left: 1.8rem;
   }
@@ -2818,13 +2750,11 @@ section {
     font-size: 0.98rem;
   }
 
-  /* Certs */
   .certs-grid {
     grid-template-columns: 1fr;
     gap: 1.1rem;
   }
 
-  /* Lightbox Responsive */
   .lightbox-container {
     max-width: 96vw;
   }
@@ -2858,7 +2788,6 @@ section {
     max-height: 88vh;
   }
 
-  /* Contact */
   .contact-info-card,
   .contact-form-card {
     padding: 1.5rem;
@@ -2875,7 +2804,6 @@ section {
     align-items: flex-start;
   }
 
-  /* Footer */
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 1.75rem;
@@ -2892,9 +2820,6 @@ section {
   }
 }
 
-/* ============================================================
-   RESPONSIVE — SMALL MOBILE (max 480px)
-   ============================================================ */
 @media (max-width: 480px) {
   :root {
     --nav-height: 58px;
@@ -3050,9 +2975,6 @@ section {
   }
 }
 
-/* ============================================================
-   RESPONSIVE — VERY SMALL (max 360px)
-   ============================================================ */
 @media (max-width: 360px) {
   html {
     font-size: 13px;
@@ -3077,7 +2999,6 @@ section {
 
   .floating-badge {
     display: none;
-    /* Hide floating badges on ultra-small screens to prevent overflow */
   }
 
   .timeline {
